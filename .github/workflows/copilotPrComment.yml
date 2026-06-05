@@ -11,5 +11,5 @@ jobs:
         runs-on: ubuntu-latest # specify the environment to run the job on
         
         steps: # sequential list of things to be done in job
-            name: Hello world
-            run: echo "Hello world! :)"
+          - name: Hello World
+            run: echo "Hello World! :)" 
