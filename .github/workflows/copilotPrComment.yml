@@ -3,8 +3,8 @@ name: Copilot PR Action
 
 # TRIGGER - run this workflow when a pull request is opened
 on:
-  pull_request: #this is one event but there are many others
-    types: [opened] # specifies to run when PR is opened specifically
+  push: #this is one event but there are many others
+    branches: [opened] # specifies to run when PR is opened specifically
 
 jobs:
     ask-copilot: # name of the job (I chose this)
