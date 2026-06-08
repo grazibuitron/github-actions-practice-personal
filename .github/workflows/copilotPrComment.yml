@@ -1,15 +1,39 @@
 # practice creating a GitHub Action
 name: Copilot PR Action
 
-# TRIGGER - run this workflow when a pull request is opened
+# TRIGGER - run workflow when this event happens
 on:
-  push: #this is one event but there are many others
-    branches: [main] # specifies to run when PR is opened specifically
+  # pull_request: # run on pull request
+  #  types: [opened] # specifies to run when PR is opened
+
+  push:
+    branches: [main]
 
 jobs:
-    ask-copilot: # name of the job (I chose this)
-        runs-on: ubuntu-latest # specify the environment to run the job on
+    ask-copilot: # job name
+        runs-on: ubuntu-latest # specify environment to run job on
+
+        permissions: 
+          contents: read # give read permissions to contents of repo
         
         steps: # sequential list of things to be done in job
           - name: Hello World
-            run: echo "Hello World! :)" 
+            run: echo "Hello World! Something was pushed to the main bramch! :)" 4
+          
+          - name: Call Copilot API
+            run: |    # denoting multiline command below
+              curl https://api.github.com/chat/completions \
+                -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+                -H "Content-Type: application/json" \
+                -d '{
+                  "model": "gpt-4o",
+                  "messages": [
+                    {
+                      "role": "user",
+                      "content": "Tell me a funny joke."
+                    }
+                  ]
+                }'
+
+          - name: Print response
+            run: echo "API call complete"
