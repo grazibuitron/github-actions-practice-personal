@@ -1,0 +1,22 @@
+# practice GitHub Action to call to copilot
+name: Ask Copilot a Joke
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+        # Adds the Run workflow button in the Actions tab.
+
+jobs: # defining work for action to do 
+  ask-copilot: # name of the job
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read  # giving read permissions for files on repo
+
+    steps: # starts list of individual actions inside the job
+      - name: Show what triggered this workflow
+        run: |
+          echo "Workflow triggered by: ${{ github.event_name }}"
+          echo "Branch: ${{ github.ref_name }}"
