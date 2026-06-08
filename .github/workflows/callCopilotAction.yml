@@ -22,29 +22,33 @@ jobs: # defining work for action to do
           echo "Workflow triggered by: ${{ github.event_name }}"
           echo "Branch: ${{ github.ref_name }}"
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v5
-        with:
-          node-version: 24
-
-      - name: Install GitHub Copilot CLI
-        run: npm install -g @github/copilot
-
-      - name: Ask Copilot for a joke
+      - name: Ask GitHub Models for a joke
         env:
           GH_TOKEN: ${{ github.token }}
-          COPILOT_ALLOW_ALL: "1"
         run: |
           set -o pipefail
-          OUTPUT_FILE="$(mktemp)"
+          RESPONSE_FILE="$(mktemp)"
 
-          if ! copilot -p "Tell me a short clean programming joke in one sentence." 2>&1 | tee "$OUTPUT_FILE"; then
-            echo "Copilot command failed. Raw output:"
-            cat "$OUTPUT_FILE"
-            echo "This usually means GH_TOKEN does not have Copilot Requests permission yet."
+          if ! curl -sS -L \
+            -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2026-03-10" \
+            -H "Content-Type: application/json" \
+            https://models.github.ai/inference/chat/completions \
+            -d '{"model":"openai/gpt-4.1","messages":[{"role":"user","content":"Tell me a short clean programming joke in one sentence."}]}' \
+            > "$RESPONSE_FILE"; then
+            echo "GitHub Models request failed."
             exit 1
           fi
 
-          RESPONSE="$(cat "$OUTPUT_FILE")"
-          echo "Copilot response:"
-          echo "$RESPONSE"
+          JOKE="$(jq -r '.choices[0].message.content // empty' "$RESPONSE_FILE")"
+
+          if [ -z "$JOKE" ]; then
+            echo "No joke text returned. Full response:"
+            cat "$RESPONSE_FILE"
+            exit 1
+          fi
+
+          echo "Model response:"
+          echo "$JOKE"
