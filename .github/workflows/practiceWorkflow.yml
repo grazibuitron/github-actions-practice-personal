@@ -1,5 +1,5 @@
 # practice creating a GitHub Action
-name: Copilot PR Action
+name: Copilot Push Action
 
 # TRIGGER - run workflow when this event happens
 on:
