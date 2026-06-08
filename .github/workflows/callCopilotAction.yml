@@ -33,20 +33,6 @@ jobs: # defining work for action to do
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-
-          if [ -z "${GH_TOKEN:-}" ]; then
-            echo "GH_TOKEN is missing."
-            echo "Use github.token or define a repo secret with Copilot Requests permission."
-            exit 1
-          fi
-
-          if ! command -v copilot >/dev/null 2>&1; then
-            echo "Copilot CLI is not available on PATH."
-            echo "Check the install step output for npm install errors."
-            exit 1
-          fi
-
           RESPONSE=$(copilot -p "Tell me a short clean programming joke in one sentence.")
           echo "Copilot response:"
           echo "$RESPONSE"
