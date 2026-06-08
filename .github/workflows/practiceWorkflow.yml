@@ -1,0 +1,19 @@
+# practice creating a GitHub Action
+name: Copilot PR Action
+
+# TRIGGER - run workflow when this event happens
+on:
+  # pull_request: # run on pull request
+  #  types: [opened] # specifies to run when PR is opened
+
+  push:
+    branches: [main]
+
+jobs:
+    ask-copilot: # job name
+        runs-on: ubuntu-latest # specify environment to run job on
+        
+        steps: # sequential list of things to be done in job
+          - name: Hello World
+            run: echo "Hello World! Something was pushed to the main bramch! :)" 4
+          
