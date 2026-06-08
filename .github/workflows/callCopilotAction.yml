@@ -33,6 +33,10 @@ jobs: # defining work for action to do
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          RESPONSE=$(copilot -p "Tell me a short clean programming joke in one sentence.")
+          if ! RESPONSE=$(copilot -p "Tell me a short clean programming joke in one sentence." 2>&1); then
+            echo "Copilot command failed:"
+            echo "$RESPONSE"
+            exit 1
+          fi
           echo "Copilot response:"
           echo "$RESPONSE"
