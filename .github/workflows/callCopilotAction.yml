@@ -14,6 +14,7 @@ jobs: # defining work for action to do
 
     permissions:
       contents: read  # giving read permissions for files on repo
+      models: read
 
     steps: # starts list of individual actions inside the job
       - name: Show what triggered this workflow
@@ -32,6 +33,7 @@ jobs: # defining work for action to do
       - name: Ask Copilot for a joke
         env:
           GH_TOKEN: ${{ github.token }}
+          COPILOT_ALLOW_ALL: "1"
         run: |
           RESPONSE=$(copilot -p "Tell me a short clean programming joke in one sentence.")
           echo "Copilot response:"
