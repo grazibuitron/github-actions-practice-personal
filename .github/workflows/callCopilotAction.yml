@@ -35,10 +35,16 @@ jobs: # defining work for action to do
           GH_TOKEN: ${{ github.token }}
           COPILOT_ALLOW_ALL: "1"
         run: |
-          if ! RESPONSE=$(copilot -p "Tell me a short clean programming joke in one sentence." 2>&1); then
-            echo "Copilot command failed:"
-            echo "$RESPONSE"
+          set -o pipefail
+          OUTPUT_FILE="$(mktemp)"
+
+          if ! copilot -p "Tell me a short clean programming joke in one sentence." 2>&1 | tee "$OUTPUT_FILE"; then
+            echo "Copilot command failed. Raw output:"
+            cat "$OUTPUT_FILE"
+            echo "This usually means GH_TOKEN does not have Copilot Requests permission yet."
             exit 1
           fi
+
+          RESPONSE="$(cat "$OUTPUT_FILE")"
           echo "Copilot response:"
           echo "$RESPONSE"
