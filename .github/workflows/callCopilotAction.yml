@@ -1,4 +1,4 @@
-# practice GitHub Action to call to copilot
+# practice GitHub Action to call to copilot using GitHub Models
 name: Ask Copilot a Joke
 
 on:
