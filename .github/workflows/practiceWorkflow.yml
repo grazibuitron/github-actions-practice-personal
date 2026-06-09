@@ -6,8 +6,7 @@ on:
   # pull_request: # run on pull request
   #  types: [opened] # specifies to run when PR is opened
 
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 jobs:
     ask-copilot: # job name
