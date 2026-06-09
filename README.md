@@ -7,3 +7,6 @@ File breakdown:
      - triggers on push to main branch for testing purposes
      - outputs message to console
 
+    callCopilotCLI.yml
+    - file to try calling to copilot using Copilot CLI
+
