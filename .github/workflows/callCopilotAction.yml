@@ -5,18 +5,19 @@ on:
   push:
     branches:
       - main
-  workflow_dispatch:
-        # Adds the Run workflow button in the Actions tab.
+  workflow_dispatch: # Adds the Run workflow button in the Actions ta
+        
 
-jobs: # defining work for action to do 
-  ask-copilot: # name of the job
+jobs: # defining work for action
+  ask-copilot: # job name
     runs-on: ubuntu-latest
 
     permissions:
-      contents: read  # giving read permissions for files on repo
-      models: read
+      contents: read  
+      models: read  # permisson to call GitHub Models API
 
-    steps: # starts list of individual actions inside the job
+    steps: 
+      
       - name: Show what triggered this workflow
         run: |
           echo "Workflow triggered by: ${{ github.event_name }}"
