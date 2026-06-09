@@ -2,7 +2,7 @@
 name: Ask Copilot CLI for a Joke
 
 on:
-  push:
+  pull_request:
     branches:
       - main
   workflow_dispatch:
