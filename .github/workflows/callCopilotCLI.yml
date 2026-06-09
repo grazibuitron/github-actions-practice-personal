@@ -1,0 +1,38 @@
+# practice GitHub Action using Copilot CLI to ask for a joke
+name: Ask Copilot CLI for a Joke
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    # Adds the Run workflow button in the Actions tab.
+
+jobs:
+  ask-copilot-cli:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Show what triggered this workflow
+        run: |
+          echo "Workflow triggered by: ${{ github.event_name }}"
+          echo "Branch: ${{ github.ref_name }}"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Install GitHub Copilot CLI
+        run: npm install -g @github/copilot
+
+      - name: Ask Copilot CLI for a joke
+        env:
+          GH_TOKEN: ${{ secrets.COPILOT_TOKEN }}
+        run: |
+          RESPONSE=$(copilot -p "Tell me a short clean programming joke in one sentence." 2>&1)
+          echo "Copilot CLI response:"
+          echo "$RESPONSE"
