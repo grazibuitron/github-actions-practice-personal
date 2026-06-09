@@ -2,10 +2,10 @@
 name: Ask Copilot a Joke
 
 on:
-  push:
+  pull_request:
     branches:
       - main
-  workflow_dispatch: # Adds the Run workflow button in the Actions ta
+  workflow_dispatch: # Adds the Run workflow button in the Actions tab
         
 
 jobs: # defining work for action
@@ -17,7 +17,6 @@ jobs: # defining work for action
       models: read  # permisson to call GitHub Models API
 
     steps: 
-      
       - name: Show what triggered this workflow
         run: |
           echo "Workflow triggered by: ${{ github.event_name }}"
