@@ -1,4 +1,6 @@
-# practice creating a GitHub Action
+# practice creating a basic GitHub Action
+
+# workflow NAME - shown in Actions tab
 name: Copilot Practice Action
 
 # TRIGGER - run workflow when this event happens
@@ -6,13 +8,14 @@ on:
   # pull_request: # run on pull request
   #  types: [opened] # specifies to run when PR is opened
 
-  workflow_dispatch:
+  workflow_dispatch: # adds Run workflow button in Actions tab to manually trigger
 
+# things done in the workflow, can have multiple jobs that run sequentially or in parallel
 jobs:
-    ask-copilot: # job name
-        runs-on: ubuntu-latest # specify environment to run job on
+    test-job: # job name
+        runs-on: ubuntu-latest # specify environment to run job on (ubuntu is common)
         
         steps: # sequential list of things to be done in job
           - name: Hello World
-            run: echo "Hello World! Something was pushed to the main bramch! :)" 4
+            run: echo "Hello World! This workflow runs! :)"
           

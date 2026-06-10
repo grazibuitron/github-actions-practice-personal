@@ -1,20 +1,20 @@
-# practice GitHub Action to call to copilot using GitHub Models
-name: Ask Copilot a Joke
+# GitHub Action to call GitHub Model API to ask for a joke
+name: Ask GitHub Models a Joke
 
 on:
   pull_request:
     branches:
       - main
-  workflow_dispatch: # adds Run workflow button in Actions tab
+  workflow_dispatch:
         
 
-jobs: # defining work for action
-  ask-copilot: # job name
+jobs:
+  ask-github-models:
     runs-on: ubuntu-latest
 
     permissions:
       contents: read  
-      models: read  # permisson to call GitHub Models API
+      models: read  # required permission to call GitHub Models API
 
     steps: 
       - name: Show what triggered this workflow
@@ -23,12 +23,14 @@ jobs: # defining work for action
           echo "Branch: ${{ github.ref_name }}"
 
       - name: Ask GitHub Models for a joke
+        # built in workflow token for models API authentication
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail    # if any command in pipeline fails, whole pipeline fails
-          RESPONSE_FILE="$(mktemp)"
+          RESPONSE_FILE="$(mktemp)" 
 
+          # API call to GitHub Models endpoint
           if ! curl -sS -L \
             -X POST \
             -H "Accept: application/vnd.github+json" \
@@ -42,6 +44,7 @@ jobs: # defining work for action
             exit 1
           fi
 
+          # extract joke from response using jq
           JOKE="$(jq -r '.choices[0].message.content // empty' "$RESPONSE_FILE")"
 
           if [ -z "$JOKE" ]; then

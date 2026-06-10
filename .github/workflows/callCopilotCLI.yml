@@ -5,33 +5,42 @@ on:
   pull_request:
     branches:
       - main
+
   workflow_dispatch:
-    # Adds the Run workflow button in the Actions tab.
 
 jobs:
   ask-copilot-cli:
     runs-on: ubuntu-latest
 
-    permissions:
+    permissions:  # restricts token to read only access to repo contents
       contents: read
 
+    # steps performed sequentially
     steps:
       - name: Show what triggered this workflow
         run: |
           echo "Workflow triggered by: ${{ github.event_name }}"
           echo "Branch: ${{ github.ref_name }}"
 
+      # Node setup, needed for Copilot CLI install and use
       - name: Set up Node.js
-        uses: actions/setup-node@v5
+        # uses is keyword to call prebuilt GitHub Actions
+        uses: actions/setup-node@v5 
         with:
           node-version: 24
 
+      # installs Copilot CLI globally with npm
       - name: Install GitHub Copilot CLI
         run: npm install -g @github/copilot
 
+      # asks Copilot CLI for a joke and prints response
       - name: Ask Copilot CLI for a joke
+
+        # environment variable for PAT - needed for authentication to call Copilot CLI
         env:
           GH_TOKEN: ${{ secrets.COPILOT_TOKEN }}
+        
+        # runs copilot command with prompt, saves response (with errors) to variable, prints
         run: |
           RESPONSE=$(copilot -p "Tell me a short clean programming joke in one sentence." 2>&1)
           echo "Copilot CLI response:"
